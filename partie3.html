@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Liste des tâches</title>
+</head>
+
+<body>
+
+    <h2>Liste des tâches bloquées</h2>
+
+    <input type="text" id="search" placeholder="Rechercher par projet">
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Projet</th>
+                <th>Priorité</th>
+                <th>Raison</th>
+            </tr>
+        </thead>
+
+        <tbody id="taskTable"></tbody>
+    </table>
+
+    <script>
+
+        const tasks = [
+            {
+                name: "Configurer le serveur",
+                project: "Implémentation Client A",
+                priority: 1,
+                block_reason: "En attente des accès"
+            },
+            {
+                name: "Rédiger la documentation",
+                project: "Projet interne",
+                priority: 3,
+                block_reason: "Manque d'informations"
+            },
+            {
+                name: "Mettre à jour le schéma de données",
+                project: "Implémentation Client B",
+                priority: 2,
+                block_reason: "Décision métier en attente"
+            }
+        ];
+
+        function displayTasks(list) {
+            const table = document.getElementById("taskTable");
+            table.innerHTML = "";
+
+            list.forEach(task => {
+
+                let row = `
+                <tr>
+                    <td>${task.name}</td>
+                    <td>${task.project}</td>
+                    <td>${task.priority}</td>
+                    <td>${task.block_reason}</td>
+                </tr>
+                `;
+
+                table.innerHTML += row;
+            });
+        }
+
+        displayTasks(tasks);
+
+        document.getElementById("search").addEventListener("input", function(){
+
+        let value = this.value.toLowerCase();
+
+        let filtered = tasks.filter(task =>task.project.toLowerCase().includes(value));
+
+        displayTasks(filtered);
+
+        });
+
+    </script>
+</body>
+</html>
